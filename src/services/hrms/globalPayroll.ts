@@ -3436,7 +3436,7 @@ export const globalPayrollApi = {
   listComponents: (params?: ComponentListParams) =>
     apiGet<GlobalPayrollComponentListItem[]>('/global-payroll/components', {
       params,
-      // Remote uatHRMS GP lists can exceed the default 30s axios timeout.
+      // Remote HRMS GP lists can exceed the default 30s axios timeout.
       timeout: 90_000,
     }),
   getComponent: (id: string) =>
