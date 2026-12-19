@@ -116,7 +116,7 @@ describe('ResumeUploadCard', () => {
 
     const { rerender } = render(
       <ResumeUploadCard
-        fileName="Dharshan_Resume.pdf"
+        fileName="Pavithra_Resume.pdf"
         uploading
         removing={false}
         saving={false}
@@ -131,7 +131,7 @@ describe('ResumeUploadCard', () => {
 
     rerender(
       <ResumeUploadCard
-        fileName="Dharshan_Resume.pdf"
+        fileName="Pavithra_Resume.pdf"
         uploading={false}
         removing={false}
         saving={false}
@@ -195,7 +195,7 @@ describe('MyInformationCard', () => {
     const onForm = vi.fn();
     const form = {
       ...emptyForm(),
-      givenName: 'Dharshan',
+      givenName: 'Pavithra',
       familyName: 'Chandran',
       phone: '9876543210',
       city: 'Chennai',
@@ -207,7 +207,7 @@ describe('MyInformationCard', () => {
     render(
       <MyInformationCard
         form={form}
-        candidateEmail="dharshan.c@email.com"
+        candidateEmail="pavithra.c@email.com"
         busy={false}
         onForm={onForm}
         onBack={vi.fn()}
@@ -217,13 +217,13 @@ describe('MyInformationCard', () => {
 
     expect(screen.getByText('Auto-filled from Resume')).toBeInTheDocument();
     expect(screen.getByText(/We've filled your details from your resume/i)).toBeInTheDocument();
-    expect(screen.getByDisplayValue('Dharshan')).toBeInTheDocument();
-    expect(screen.getByDisplayValue('dharshan.c@email.com')).toBeDisabled();
+    expect(screen.getByDisplayValue('Pavithra')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('pavithra.c@email.com')).toBeDisabled();
 
-    fireEvent.change(screen.getByDisplayValue('Dharshan'), { target: { value: 'Dharshan Kumar' } });
+    fireEvent.change(screen.getByDisplayValue('Pavithra'), { target: { value: 'Pavithra Kumar' } });
     expect(onForm).toHaveBeenCalledWith(
       expect.objectContaining({
-        givenName: 'Dharshan Kumar',
+        givenName: 'Pavithra Kumar',
         autoFilledFields: ['familyName', 'phone', 'city'],
       }),
     );
