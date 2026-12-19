@@ -1,0 +1,335 @@
+/* Shared searchable select — employee-filter / recipient style */
+
+.aetram-ss {
+  position: relative;
+  width: 100%;
+}
+
+.aetram-ss__native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.aetram-ss__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.35rem;
+  padding: 0.28rem 0.45rem;
+  border: 1px solid var(--bs-border-color, #ced4da);
+  border-radius: 0.65rem;
+  background: var(--bs-body-bg, #fff);
+  cursor: text;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.aetram-ss.is-open .aetram-ss__control {
+  border-color: #c9a84c;
+  box-shadow: 0 0 0 0.15rem rgba(201, 168, 76, 0.18);
+}
+
+.aetram-ss.is-disabled .aetram-ss__control {
+  opacity: 0.65;
+  cursor: not-allowed;
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+.aetram-ss.is-disabled .aetram-ss__input {
+  cursor: not-allowed;
+}
+
+.aetram-ss--sm .aetram-ss__control {
+  min-height: 1.9rem;
+  padding: 0.18rem 0.4rem;
+  border-radius: 0.5rem;
+}
+
+.aetram-ss--sm .aetram-ss__input,
+.aetram-ss--sm .aetram-ss__option {
+  font-size: 0.8rem;
+}
+
+.aetram-ss__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+}
+
+.aetram-ss__placeholder {
+  color: var(--bs-secondary-color, #6c757d);
+  font-size: 0.84rem;
+  padding: 0 0.15rem;
+}
+
+.aetram-ss__value {
+  font-size: 0.86rem;
+  font-weight: 500;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 0.15rem;
+}
+
+.aetram-ss__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.15rem 0.4rem 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(201, 168, 76, 0.14);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  color: #c9a84c;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.aetram-ss__chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 10rem;
+}
+
+.aetram-ss__chip-remove {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 0.1rem;
+  cursor: pointer;
+}
+
+.aetram-ss__input {
+  flex: 1 1 5rem;
+  min-width: 5rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 0.86rem;
+  padding: 0.15rem 0.2rem;
+  color: inherit;
+}
+
+.aetram-ss__menu {
+  position: absolute;
+  z-index: 1080;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: 0;
+  max-height: 14rem;
+  overflow: auto;
+  border: 1px solid var(--bs-border-color, #ced4da);
+  border-radius: 0.65rem;
+  background: var(--bs-body-bg, #fff);
+  box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.18);
+}
+
+.aetram-ss__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.86rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+.aetram-ss__option:hover,
+.aetram-ss__option:focus,
+.aetram-ss__option.is-active {
+  background: rgba(201, 168, 76, 0.12);
+  outline: none;
+}
+
+.aetram-ss__option i {
+  color: #c9a84c;
+  flex-shrink: 0;
+}
+
+.aetram-ss__empty {
+  padding: 0.7rem 0.75rem;
+  color: var(--bs-secondary-color, #6c757d);
+  font-size: 0.84rem;
+}
+
+/* Grouped / category collapsible menu (notification triggers, etc.) */
+.aetram-ss--grouped .aetram-ss__menu {
+  max-height: 18rem;
+  padding: 0.35rem 0;
+}
+
+.aetram-ss__group + .aetram-ss__group {
+  border-top: 1px solid rgba(201, 168, 76, 0.12);
+}
+
+.aetram-ss__group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color, #6c757d);
+  cursor: pointer;
+}
+
+.aetram-ss__group-toggle:hover,
+.aetram-ss__group.is-open > .aetram-ss__group-toggle {
+  color: #c9a84c;
+  background: rgba(201, 168, 76, 0.06);
+}
+
+.aetram-ss__group-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aetram-ss__group-count {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(201, 168, 76, 0.12);
+  color: #c9a84c;
+}
+
+.aetram-ss__group-toggle .ri-arrow-down-s-line {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.aetram-ss__group.is-open > .aetram-ss__group-toggle .ri-arrow-down-s-line {
+  transform: rotate(180deg);
+}
+
+.aetram-ss__group-items {
+  display: none;
+  padding: 0 0 0.25rem 0.35rem;
+  border-left: 1px solid rgba(201, 168, 76, 0.18);
+  margin: 0 0.65rem 0.35rem 0.85rem;
+}
+
+.aetram-ss__group.is-open > .aetram-ss__group-items {
+  display: block;
+}
+
+.aetram-ss--grouped .aetram-ss__option {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.84rem;
+  border-radius: 0.45rem;
+}
+
+.aetram-ss--grouped .aetram-ss__option.is-active {
+  background: rgba(201, 168, 76, 0.14);
+  font-weight: 600;
+}
+
+/* Dark gold theme */
+.dark-gold-theme .aetram-ss__control,
+[data-bs-theme="dark"] .aetram-ss__control {
+  background: #16161a;
+  border-color: rgba(201, 162, 39, 0.28);
+  color: #e8dfc4;
+}
+
+.dark-gold-theme .aetram-ss.is-open .aetram-ss__control,
+[data-bs-theme="dark"] .aetram-ss.is-open .aetram-ss__control {
+  border-color: rgba(221, 187, 74, 0.55);
+  box-shadow: 0 0 0 0.15rem rgba(221, 187, 74, 0.16);
+}
+
+.dark-gold-theme .aetram-ss.is-disabled .aetram-ss__control,
+[data-bs-theme="dark"] .aetram-ss.is-disabled .aetram-ss__control {
+  background: #101013;
+}
+
+.dark-gold-theme .aetram-ss__menu,
+[data-bs-theme="dark"] .aetram-ss__menu {
+  background: #16161a;
+  border-color: rgba(201, 162, 39, 0.28);
+  color: #e8dfc4;
+}
+
+.dark-gold-theme .aetram-ss__chip,
+[data-bs-theme="dark"] .aetram-ss__chip {
+  color: #ddbb4a;
+}
+
+.dark-gold-theme .aetram-ss__group-toggle,
+[data-bs-theme="dark"] .aetram-ss__group-toggle {
+  color: rgba(232, 223, 196, 0.72);
+}
+
+.dark-gold-theme .aetram-ss__group-toggle:hover,
+.dark-gold-theme .aetram-ss__group.is-open > .aetram-ss__group-toggle,
+[data-bs-theme="dark"] .aetram-ss__group-toggle:hover,
+[data-bs-theme="dark"] .aetram-ss__group.is-open > .aetram-ss__group-toggle {
+  color: #ddbb4a;
+  background: rgba(221, 187, 74, 0.08);
+}
+
+.dark-gold-theme .aetram-ss__group-items,
+[data-bs-theme="dark"] .aetram-ss__group-items {
+  border-left-color: rgba(221, 187, 74, 0.22);
+}
+
+#ruleModal .modal-body,
+#ruleModal #eventTriggerWrap,
+#shiftModal .modal-body,
+#shiftModal .tab-content,
+#shiftModal .tab-pane {
+  overflow: visible;
+}
+
+.aetram-ss.is-open .aetram-ss__menu[style*="position: fixed"] {
+  max-height: min(18rem, calc(100vh - 6rem));
+}
+
+.filter-bar,
+.filter-bar .card-body {
+  overflow: visible;
+  position: relative;
+  z-index: 4;
+}
+
+.filter-bar .aetram-ss,
+.directory-global-filter .aetram-ss {
+  width: 100%;
+}
+
+.directory-global-filter {
+  overflow: visible;
+  min-width: 13rem;
+  position: relative;
+  z-index: 4;
+}

@@ -1,0 +1,1 @@
+export { RoleScreen as TeamLeadScreen, type RoleScreenProps as TeamLeadScreenProps } from '@/roles/common/RoleScreen';

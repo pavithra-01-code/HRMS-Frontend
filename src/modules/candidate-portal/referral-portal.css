@@ -1,0 +1,33 @@
+.referral-portal {
+  --background: #070d18;
+  --foreground: #f4f7fb;
+  --card: #121a2b;
+  --card-foreground: #f4f7fb;
+  --popover: #152033;
+  --popover-foreground: #f4f7fb;
+  --primary: #e4b423;
+  --primary-foreground: #1a1403;
+  --gradient-from: #f0c84a;
+  --gradient-to: #c89612;
+  --secondary: #1c2740;
+  --secondary-foreground: #f4f7fb;
+  --muted: #182236;
+  --muted-foreground: #a8b3c7;
+  --accent: #243044;
+  --accent-foreground: #f4f7fb;
+  --border: #2a3c5c;
+  --input: #243044;
+  --ring: #e4b423;
+  --sidebar: #0a1120;
+  --sidebar-foreground: #d5deea;
+  --sidebar-border: #1c2a40;
+  color: var(--foreground);
+  background: var(--background);
+  color-scheme: dark;
+}
+
+.referral-portal input,
+.referral-portal textarea,
+.referral-portal select {
+  color: var(--foreground);
+}

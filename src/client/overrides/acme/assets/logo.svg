@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="32" viewBox="0 0 150 32" fill="none">
+  <path d="M16 3 29 28H3L16 3Z" fill="#059669"/>
+  <path d="M16 13 22 25H10l6-12Z" fill="#fff"/>
+  <text x="38" y="22" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#059669">Acme People</text>
+</svg>

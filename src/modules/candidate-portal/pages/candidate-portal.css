@@ -1,0 +1,905 @@
+/* Candidate portal chrome — 5173 tokens. Bootstrap is not loaded; class names stay for the live wizard. */
+@import 'remixicon/fonts/remixicon.css';
+@import '../../../styles/aetram-searchable-select.css';
+
+.cand-portal {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--app-font-sans);
+}
+
+body:has(.cand-portal) {
+  background: var(--background) !important;
+  color: var(--foreground);
+}
+
+body:has(.cand-portal) .tsqd-open-btn-container,
+body:has(.cand-portal) .tsqd-transitions {
+  display: none !important;
+}
+
+.cand-portal__shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.cand-portal__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.cand-portal__kicker {
+  text-align: center;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 0.35rem;
+}
+
+.cand-portal__title {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-family: var(--app-font-heading);
+}
+
+.cand-portal__sub {
+  text-align: center;
+  color: var(--muted-foreground);
+  margin: 0.35rem 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+.cand-portal__sub span {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.cand-portal__badge {
+  display: none;
+}
+
+.cand-stepper {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  position: relative;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.cand-stepper__track,
+.cand-stepper__fill {
+  position: absolute;
+  left: 6%;
+  top: 16px;
+  height: 2px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cand-stepper__track {
+  right: 6%;
+  background: var(--border);
+}
+
+.cand-stepper__fill {
+  background: var(--primary);
+}
+
+.cand-step {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  text-align: center;
+  background: none;
+  border: 0;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cand-step__dot {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  font-weight: 650;
+  font-size: 0.8rem;
+}
+
+.cand-step.is-active,
+.cand-step.is-done {
+  color: var(--foreground);
+}
+
+.cand-step.is-active .cand-step__dot {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: transparent;
+}
+
+.cand-step.is-done .cand-step__dot {
+  background: var(--success);
+  color: var(--success-foreground);
+  border-color: transparent;
+}
+
+.cand-step__label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.cand-substepper,
+.cand-pane-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.cand-substep,
+.cand-pane-nav button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 999px;
+  padding: 0.22rem 0.75rem 0.22rem 0.28rem;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.cand-pane-nav button {
+  padding: 0.32rem 0.85rem;
+}
+
+.cand-substep__n {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.cand-substep.is-active,
+.cand-pane-nav button.is-active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.cand-substep.is-active .cand-substep__n,
+.cand-substep.is-done .cand-substep__n {
+  background: color-mix(in oklch, var(--primary-foreground) 18%, transparent);
+  color: inherit;
+}
+
+.cand-substep.is-done {
+  color: var(--primary);
+  border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
+}
+
+.cand-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem 1.5rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.cand-card h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+  margin: 0;
+}
+
+.cand-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.cand-step-chip {
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cand-muted {
+  color: var(--muted-foreground);
+}
+
+.cand-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.cand-list,
+.cand-education-empty,
+.cand-education-form-card,
+.cand-education-card,
+.cand-doc-section,
+.cand-signature-block {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 1rem;
+  margin-bottom: 0.85rem;
+  background: var(--card);
+}
+
+.cand-education-empty {
+  border-style: dashed;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.cand-education-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cand-education-card-type {
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.cand-policy {
+  background: var(--muted);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 1rem;
+  max-height: 280px;
+  overflow: auto;
+  margin-bottom: 1rem;
+}
+
+.cand-video {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 0;
+  border-radius: calc(var(--radius) - 2px);
+  background: #0f172a;
+}
+
+.cand-invalid {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.cand-section-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.cand-record-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.cand-record-table th,
+.cand-record-table td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  text-align: left;
+}
+
+.cand-record-table thead th {
+  color: var(--muted-foreground);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cand-doc-section h3 {
+  font-size: 0.95rem;
+  color: var(--foreground);
+  margin: 0 0 0.85rem;
+  font-weight: 650;
+}
+
+.cand-doc-choose-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px dashed color-mix(in oklch, var(--primary) 45%, var(--border));
+  background: var(--secondary);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.cand-doc-choose-btn:hover {
+  background: var(--accent);
+}
+
+.cand-doc-file-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 0.55rem 0.75rem;
+  background: var(--muted);
+}
+
+.cand-doc-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.cand-doc-file-icon {
+  color: var(--success);
+  flex: 0 0 auto;
+}
+
+.cand-doc-file-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cand-doc-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgb(15 23 42 / 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.cand-doc-preview-dialog {
+  width: min(920px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.cand-doc-preview-dialog img,
+.cand-doc-preview-dialog iframe {
+  width: 100%;
+  min-height: 420px;
+  border: 0;
+  background: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.cand-doc-optional {
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.cand-doc-choose-btn.is-invalid,
+.cand-doc-file-card.is-invalid,
+.cand-doc-upload-field.is-invalid .cand-doc-choose-btn,
+.cand-portal .is-invalid {
+  border-color: var(--destructive) !important;
+}
+
+.cand-portal .invalid-feedback {
+  display: none;
+  color: var(--destructive);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+}
+
+.cand-portal .invalid-feedback.d-block {
+  display: block;
+}
+
+.cand-media-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.25rem;
+}
+
+.cand-photo-video,
+.cand-signature-canvas,
+.cand-media-preview img {
+  width: 100%;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.cand-photo-video,
+.cand-signature-canvas {
+  min-height: 180px;
+}
+
+.cand-media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.cand-media-preview-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+
+.cand-review-dl {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0.45rem 1rem;
+}
+
+.cand-review-dl dt {
+  color: var(--muted-foreground);
+}
+
+.cand-review-photo,
+.cand-review-signature {
+  max-height: 72px;
+  border-radius: 8px;
+}
+
+.cand-modal {
+  position: fixed;
+  inset: 0;
+  background: rgb(15 23 42 / 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 40;
+  padding: 1rem;
+}
+
+.cand-modal__dialog {
+  width: min(760px, 100%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgb(15 23 42 / 0.12);
+}
+
+.cand-modal__head,
+.cand-modal__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.cand-modal__head {
+  border-bottom: 1px solid var(--border);
+}
+
+.cand-modal__head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.cand-modal__body {
+  padding: 1.1rem;
+  overflow: auto;
+}
+
+.cand-modal__foot {
+  border-top: 1px solid var(--border);
+  justify-content: flex-end;
+}
+
+/* Bootstrap-compatible layout used by the wizard, restyled to 5173 inputs/buttons. */
+.cand-portal .row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+
+.cand-portal .g-3 {
+  row-gap: 0.75rem;
+}
+
+.cand-portal .row > * {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.cand-portal .col-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.cand-portal .col-md-3,
+.cand-portal .col-md-4,
+.cand-portal .col-md-6,
+.cand-portal .col-md-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .cand-portal .col-md-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+  .cand-portal .col-md-4 {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+  }
+  .cand-portal .col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .cand-portal .col-md-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+.cand-portal .form-label {
+  display: block;
+  color: var(--foreground);
+  font-weight: 550;
+  font-size: 0.82rem;
+  margin-bottom: 0.35rem;
+}
+
+.cand-portal .form-control,
+.cand-portal .form-select,
+.cand-portal textarea.form-control {
+  width: 100%;
+  min-height: 36px;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--input);
+  background: transparent;
+  color: var(--foreground);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.cand-portal .form-control:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 35%, transparent);
+}
+
+.cand-portal .form-control:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--muted);
+}
+
+.cand-portal .input-group {
+  display: flex;
+  width: 100%;
+}
+
+.cand-portal .input-group-text {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border: 1px solid var(--input);
+  border-right: 0;
+  border-radius: calc(var(--radius) - 2px) 0 0 calc(var(--radius) - 2px);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cand-portal .input-group .form-control {
+  border-radius: 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0;
+}
+
+.cand-portal .form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.cand-portal .form-check-input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  accent-color: var(--primary);
+}
+
+.cand-portal .form-text {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+}
+
+.cand-portal .text-danger {
+  color: var(--destructive);
+}
+
+.cand-portal .text-success {
+  color: var(--success);
+}
+
+.cand-portal .text-center {
+  text-align: center;
+}
+
+.cand-portal .text-end {
+  text-align: right;
+}
+
+.cand-portal .text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cand-portal .d-flex {
+  display: flex;
+}
+
+.cand-portal .d-none {
+  display: none !important;
+}
+
+.cand-portal .d-block {
+  display: block;
+}
+
+.cand-portal .justify-content-between {
+  justify-content: space-between;
+}
+
+.cand-portal .align-items-center {
+  align-items: center;
+}
+
+.cand-portal .gap-2 {
+  gap: 0.5rem;
+}
+
+.cand-portal .mb-0 {
+  margin-bottom: 0;
+}
+.cand-portal .mb-2 {
+  margin-bottom: 0.5rem;
+}
+.cand-portal .mb-3 {
+  margin-bottom: 0.75rem;
+}
+.cand-portal .mt-2 {
+  margin-top: 0.5rem;
+}
+.cand-portal .mt-3 {
+  margin-top: 0.75rem;
+}
+.cand-portal .me-auto,
+.cand-portal .ms-auto {
+  margin-left: auto;
+}
+
+.cand-portal .w-100 {
+  width: 100%;
+}
+
+.cand-portal .small {
+  font-size: 0.8125rem;
+}
+
+.cand-portal .table-responsive {
+  overflow-x: auto;
+}
+
+.cand-portal .visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.cand-portal .btn,
+.cand-btn-gold,
+.cand-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.4rem 0.9rem;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.cand-portal .btn:disabled,
+.cand-btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cand-portal .btn-warning,
+.cand-portal .btn-outline-warning,
+.cand-portal .cand-btn-gold {
+  background-color: var(--primary);
+  background-image: linear-gradient(135deg, var(--gradient-from), var(--primary) 50%, var(--gradient-to));
+  color: var(--primary-foreground);
+  border-color: transparent;
+}
+
+.cand-portal .btn-outline-secondary,
+.cand-portal .cand-btn-ghost {
+  background: var(--background);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.cand-portal .btn-outline-danger {
+  background: transparent;
+  border-color: color-mix(in oklch, var(--destructive) 40%, var(--border));
+  color: var(--destructive);
+}
+
+.cand-portal .btn-sm {
+  min-height: 32px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.cand-portal .btn-close {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.cand-portal .btn-close::before,
+.cand-portal .btn-close::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.85rem;
+  height: 1.5px;
+  background: var(--foreground);
+}
+
+.cand-portal .btn-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cand-portal .btn-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.cand-portal .aetram-ss__control {
+  background: transparent !important;
+  border: 1px solid var(--input) !important;
+  color: var(--foreground) !important;
+  min-height: 36px;
+  border-radius: calc(var(--radius) - 2px);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.cand-portal .aetram-ss.is-open .aetram-ss__control {
+  border-color: var(--ring) !important;
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 35%, transparent);
+}
+
+.cand-portal .aetram-ss__placeholder {
+  color: var(--muted-foreground);
+}
+
+.cand-portal .aetram-ss__value,
+.cand-portal .aetram-ss__input {
+  color: var(--foreground);
+}
+
+.cand-portal .aetram-ss__input::placeholder {
+  color: transparent;
+  opacity: 0;
+}
+
+.cand-portal .aetram-ss__menu {
+  background: var(--popover) !important;
+  border-color: var(--border) !important;
+  color: var(--popover-foreground);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+}
+
+.cand-portal .aetram-ss__option {
+  color: var(--popover-foreground);
+}
+
+.cand-portal .aetram-ss__option:hover,
+.cand-portal .aetram-ss__option:focus,
+.cand-portal .aetram-ss__option.is-active {
+  background: var(--accent);
+}
+
+.cand-portal .aetram-ss.is-disabled .aetram-ss__control {
+  background: var(--muted) !important;
+}
+
+@media (max-width: 768px) {
+  .cand-media-grid,
+  .cand-review-dl {
+    grid-template-columns: 1fr;
+  }
+  .cand-step__label {
+    font-size: 0.58rem;
+  }
+}
