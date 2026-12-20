@@ -1,0 +1,31 @@
+[build]
+  command = "npm run build:prod"
+  publish = "dist"
+
+[build.environment]
+  VITE_APP_ENV = "production"
+  VITE_API_BASE_URL = "/api"
+  VITE_API_MOCKING = "false"
+  VITE_CLIENT_ID = "default"
+  VITE_RUNTIME_CONFIG = "false"
+
+# Forward frontend API calls to the HRMS backend on the Ubuntu server.
+# The backend is published under /hrms so the existing /api route used by
+# another project on that server stays unchanged.
+[[redirects]]
+  from = "/api/*"
+  to = "https://mohamed-rifayath-hp-15-notebook-pc.taile67aaf.ts.net/hrms/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/health"
+  to = "https://mohamed-rifayath-hp-15-notebook-pc.taile67aaf.ts.net/hrms/health"
+  status = 200
+  force = true
+
+# Serve the React app for client-side routes such as /login.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
